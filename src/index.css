@@ -6,18 +6,19 @@
 
 @layer base {
   :root {
-    --neo-bg: #FDF6E3;
+    --neo-bg: #F0F0F0;
     --neo-black: #000000;
     --neo-white: #FFFFFF;
-    --neo-primary: #FF6B6B;
-    --neo-secondary: #4ECDC4;
-    --neo-accent: #FFE66D;
+    --neo-primary: #FF0055;
+    --neo-secondary: #00F0FF;
+    --neo-accent: #FFFF00;
+    --neo-green: #00FF00;
+    --neo-purple: #8A2BE2; /* A vibrant purple */
   }
 
   body {
     @apply bg-neo-bg text-neo-black font-mono;
-    background-image: radial-gradient(#000000 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-color: #F0F0F0;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -27,20 +28,21 @@
 
 @layer components {
   .btn {
-    @apply px-6 py-3 font-bold text-sm uppercase transition-all duration-200 border-3 border-neo-black shadow-neo active:shadow-none active:translate-x-1 active:translate-y-1 inline-flex items-center justify-center gap-2;
+    @apply px-6 py-3 font-bold text-sm uppercase transition-all duration-150 border-2 border-neo-black shadow-neo active:shadow-none active:translate-x-1 active:translate-y-1 inline-flex items-center justify-center gap-2;
     font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
   }
 
   .btn-primary {
-    @apply bg-neo-primary text-neo-black hover:bg-red-400;
+    @apply bg-neo-primary text-neo-white hover:bg-neo-black hover:text-neo-primary;
   }
 
   .btn-secondary {
-    @apply bg-neo-secondary text-neo-black hover:bg-teal-300;
+    @apply bg-neo-secondary text-neo-black hover:bg-neo-black hover:text-neo-secondary;
   }
 
   .btn-accent {
-    @apply bg-neo-accent text-neo-black hover:bg-yellow-300;
+    @apply bg-neo-accent text-neo-black hover:bg-neo-black hover:text-neo-accent;
   }
 
   .btn-outline {
@@ -48,39 +50,60 @@
   }
 
   .btn:disabled {
-    @apply opacity-50 cursor-not-allowed active:shadow-neo active:translate-x-0 active:translate-y-0;
+    @apply opacity-50 bg-gray-400 text-gray-700 cursor-not-allowed active:shadow-neo active:translate-x-0 active:translate-y-0;
   }
 
   .neo-card {
-    @apply bg-neo-white border-3 border-neo-black shadow-neo p-6;
+    @apply bg-neo-white border-3 border-neo-black shadow-neo-lg p-6;
   }
 
   .neo-input {
-    @apply w-full px-4 py-3 border-3 border-neo-black shadow-neo-sm focus:shadow-neo focus:outline-none transition-all duration-200 bg-neo-white font-mono;
+    @apply w-full px-4 py-3 border-2 border-neo-black focus:border-neo-primary focus:outline-none transition-all duration-200 bg-neo-white font-mono;
   }
 
   .neo-box {
-    @apply bg-neo-white border-3 border-neo-black shadow-neo;
+    @apply bg-neo-white border-2 border-neo-black;
   }
   
-  .text-shadow {
-    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+  .text-shadow-hard {
+    text-shadow: 3px 3px 0 var(--neo-secondary), 6px 6px 0 var(--neo-primary);
   }
+}
+
+/* Keyframe Animations */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.animate-flicker {
+  animation: flicker 1.5s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.2s infinite;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 14px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-neo-bg border-l-3 border-neo-black;
+  @apply bg-neo-bg;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-neo-primary border-3 border-neo-black;
+  @apply bg-neo-secondary border-2 border-neo-black;
+  border-radius: 0; /* Sharp edges */
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-neo-black;
+  @apply bg-neo-primary;
 }

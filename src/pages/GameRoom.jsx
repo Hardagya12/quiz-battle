@@ -215,13 +215,11 @@ const GameRoom = () => {
     if (hasAnswered || !socket || !gameState.question) return;
 
     setSelectedAnswer(answer);
-    const timeRemaining = gameState.timeRemaining;
 
     socket.emit("answer-question", {
       roomId,
       userId: user.id,
       answer,
-      timeRemaining,
     });
   };
 

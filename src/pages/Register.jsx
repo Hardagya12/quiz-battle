@@ -40,21 +40,25 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
       <RetroBackground />
       <Sidebar />
       
-      <div className="bg-neo-white p-10 w-full max-w-md relative z-10 border-3 border-neo-black shadow-neo-xl">
-        <header className="text-center mb-8">
-          <h1 className="text-neo-black mb-2 text-4xl font-bold font-pixel">Quiz Battle</h1>
-          <h2 className="text-neo-black text-xl font-mono font-bold uppercase">Join the Arena</h2>
+      <div className="neo-card w-full max-w-sm sm:max-w-md relative z-10 animate-fade-in">
+        <header className="text-center mb-6">
+          <h1 className="text-3xl sm:text-4xl text-shadow-hard mb-2">Quiz Battle</h1>
+          <h2 className="text-neo-black text-lg sm:text-xl font-mono font-bold uppercase tracking-widest">Register</h2>
         </header>
         
-        {error && <div className="error-message font-mono text-sm">{error}</div>}
+        {error &&
+          <div className="bg-neo-primary text-neo-white font-mono text-sm p-3 mb-4 border-2 border-neo-black text-center animate-shake">
+            {error}
+          </div>
+        }
         
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username" className="font-mono uppercase text-sm">Username</label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="username" className="font-mono uppercase text-xs font-bold mb-1 block">Username</label>
             <input
               type="text"
               id="username"
@@ -65,10 +69,11 @@ const Register = () => {
               maxLength={20}
               disabled={loading}
               className="neo-input"
+              placeholder="Player123"
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="email" className="font-mono uppercase text-sm">Email</label>
+          <div>
+            <label htmlFor="email" className="font-mono uppercase text-xs font-bold mb-1 block">Email</label>
             <input
               type="email"
               id="email"
@@ -77,10 +82,11 @@ const Register = () => {
               required
               disabled={loading}
               className="neo-input"
+              placeholder="you@example.com"
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="password" className="font-mono uppercase text-sm">Password</label>
+          <div>
+            <label htmlFor="password" className="font-mono uppercase text-xs font-bold mb-1 block">Password</label>
             <input
               type="password"
               id="password"
@@ -90,10 +96,11 @@ const Register = () => {
               minLength={6}
               disabled={loading}
               className="neo-input"
+              placeholder="Min. 6 characters"
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="confirmPassword" className="font-mono uppercase text-sm">Confirm Password</label>
+          <div>
+            <label htmlFor="confirmPassword" className="font-mono uppercase text-xs font-bold mb-1 block">Confirm Password</label>
             <input
               type="password"
               id="confirmPassword"
@@ -102,15 +109,16 @@ const Register = () => {
               required
               disabled={loading}
               className="neo-input"
+              placeholder="Re-enter password"
             />
           </div>
-          <button type="submit" disabled={loading} className="btn btn-primary w-full shadow-neo hover:shadow-neo-sm hover:translate-x-1 hover:translate-y-1 transition-all">
-            {loading ? "Registering..." : "Register"}
+          <button type="submit" disabled={loading} className="btn btn-primary w-full">
+            {loading ? "CREATING..." : "CREATE ACCOUNT"}
           </button>
         </form>
         
-        <p className="text-center mt-6 text-neo-black font-mono text-sm">
-          Already have an account? <Link to="/login" className="text-neo-primary font-bold hover:underline">Login here</Link>
+        <p className="text-center mt-6 text-neo-black font-mono text-xs">
+          ALREADY A PLAYER? <Link to="/login" className="text-neo-primary font-bold underline hover:text-neo-secondary">LOGIN</Link>
         </p>
       </div>
     </div>

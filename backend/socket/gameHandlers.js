@@ -10,7 +10,7 @@ const GAME_START_DELAY_MS = 3000;
 const MAX_EXTRA_TIME = QUESTION_TIME_LIMIT + 10;
 
 const calculateScore = (isCorrect, timeRemaining, basePoints = 100) => {
-  if (!isCorrect) return 0;
+  if (!isCorrect) return -20;
   const timeBonus = (timeRemaining / QUESTION_TIME_LIMIT) * 50;
   return Math.round(basePoints + timeBonus);
 };
@@ -181,7 +181,7 @@ export const handleGameEvents = (io, socket, activeRooms) => {
     }
   });
 
-  socket.on("answer-question", async ({ roomId, userId, answer, timeRemaining }) => {
+  socket.on("answer-question", async ({ roomId, userId, answer }) => {
     try {
       const gameRoom = await GameRoom.findOne({ roomId });
       if (!gameRoom || gameRoom.status !== "active") {
@@ -189,9 +189,11 @@ export const handleGameEvents = (io, socket, activeRooms) => {
       }
 
       const roomData = getRoomData(activeRooms, roomId);
-      const serverTimeRemaining =
-        roomData?.timeRemaining !== undefined ? roomData.timeRemaining : QUESTION_TIME_LIMIT;
-      const safeTime = Math.max(0, Math.min(serverTimeRemaining, timeRemaining ?? serverTimeRemaining));
+
+      const answerReceivedAt = Date.now();
+      const questionSentAt = roomData.questionStartTime || (answerReceivedAt - QUESTION_TIME_LIMIT * 1000);
+      const timeTaken = (answerReceivedAt - questionSentAt) / 1000;
+      const serverTimeRemaining = Math.max(0, QUESTION_TIME_LIMIT - timeTaken);
 
       const isPlayer1 = gameRoom.player1.toString() === userId;
       const isPlayer2 = gameRoom.player2 && gameRoom.player2.toString() === userId;
@@ -213,7 +215,7 @@ export const handleGameEvents = (io, socket, activeRooms) => {
         userId,
         isPlayer1,
         answer,
-        timeRemaining: safeTime,
+        timeRemaining: serverTimeRemaining,
         activeRooms,
         modifiers: {
           doublePoints: doublePointsActive,
