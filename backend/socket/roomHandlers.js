@@ -162,6 +162,7 @@ export const handleRoomEvents = (io, socket, activeRooms) => {
         // Found a match
         const opponent = matchmakingQueue[matchIndex];
         matchmakingQueue.splice(matchIndex, 1);
+        console.log(`Match found for ${userId} and ${opponent.userId}`);
 
         // Create room
         let roomId;
@@ -182,6 +183,7 @@ export const handleRoomEvents = (io, socket, activeRooms) => {
         });
 
         await gameRoom.save();
+        console.log(`Room ${roomId} created for ${userId} and ${opponent.userId}`);
 
         // Notify both players
         io.to(socket.id).emit("match-found", { roomId, room: gameRoom });
@@ -196,6 +198,7 @@ export const handleRoomEvents = (io, socket, activeRooms) => {
           rating: userRating,
           joinedAt: queueTimestamp,
         });
+        console.log(`${userId} joined matchmaking queue for ${normalizedMatchType} in ${category}`);
 
         socket.emit("matchmaking-started", { message: "Searching for opponent..." });
       }
@@ -209,6 +212,7 @@ export const handleRoomEvents = (io, socket, activeRooms) => {
     const queueIndex = matchmakingQueue.findIndex((entry) => entry.userId === userId);
     if (queueIndex !== -1) {
       matchmakingQueue.splice(queueIndex, 1);
+      console.log(`${userId} cancelled matchmaking`);
       socket.emit("matchmaking-cancelled", { message: "Matchmaking cancelled" });
     }
   });

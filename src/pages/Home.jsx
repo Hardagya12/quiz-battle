@@ -164,54 +164,54 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div className="min-h-screen relative overflow-x-hidden bg-neo-bg">
       <RetroBackground />
       <Sidebar />
 
       {/* Header */}
-      <header className="relative z-50 bg-neo-white border-b-3 border-neo-black shadow-neo">
-        <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <header className="relative z-50 bg-neo-white border-b-2 border-neo-black">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <motion.h1
-            className="font-pixel text-2xl md:text-3xl text-neo-black"
+            className="font-pixel text-xl sm:text-2xl text-shadow-hard"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
           >
             QUIZ BATTLE
           </motion.h1>
 
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:block text-right">
-              <p className="font-bold font-mono text-neo-black text-sm mb-1 uppercase">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="text-right">
+              <p className="font-bold font-mono text-neo-black text-xs sm:text-sm uppercase">
                 {user?.username}
               </p>
               <div className="flex items-center gap-2 justify-end">
-                <span className="px-2 py-0.5 border-2 border-neo-black text-xs font-bold bg-neo-accent text-neo-black">
+                <span className={`px-2 py-0.5 border-2 border-neo-black text-xs font-bold text-neo-black`} style={{ backgroundColor: userTier.color }}>
                   {userTier.name}
                 </span>
                 <span className="text-xs font-mono font-bold text-neo-black">
-                  {Math.round(user?.stats?.rating?.overall ?? 1200)} MMR
+                  {Math.round(user?.stats?.rating?.overall ?? 1200)}
                 </span>
               </div>
             </div>
-            <button onClick={logout} className="btn btn-outline px-4 py-2 text-sm flex items-center gap-2 border-2 border-neo-black hover:bg-neo-black hover:text-neo-white">
+            <button onClick={logout} className="btn btn-primary px-3 py-2 text-xs sm:text-sm">
               <IoLogOutOutline className="text-lg" />
-              LOGOUT
             </button>
           </div>
         </nav>
       </header>
 
       {/* Main */}
-      <main className="relative z-10 max-w-7xl mx-auto px-6 py-8">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <AnimatePresence>
           {showConfetti && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
               className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center"
             >
-              <div className="text-6xl animate-bounce">🎉</div>
+              <div className="text-5xl sm:text-6xl animate-bounce">🎉</div>
+              <p className="font-pixel text-2xl text-neo-white text-shadow-hard absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-16">MATCH FOUND!</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -220,25 +220,21 @@ export default function Home() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8"
         >
           {/* Left Column: Game Modes */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-6 sm:space-y-8">
             {/* Quick Play Section */}
-            <motion.section variants={itemVariants} className="bg-neo-white border-3 border-neo-black shadow-neo-xl p-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                 <HiBolt className="text-9xl text-neo-black" />
-              </div>
-              
-              <h2 className="text-2xl font-pixel text-neo-black mb-6 flex items-center gap-3">
-                <HiBolt className="text-neo-primary" />
-                QUICK PLAY
+            <motion.section variants={itemVariants} className="neo-card p-4 sm:p-6 relative">
+              <h2 className="text-xl sm:text-2xl font-pixel text-neo-black mb-4 flex items-center gap-3">
+                <HiBolt className="text-neo-primary text-3xl" />
+                PLAY NOW
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 <div className="space-y-4">
-                  <div className="form-group">
-                    <label className="font-mono font-bold uppercase text-sm">Category</label>
+                  <div>
+                    <label className="font-mono font-bold uppercase text-xs sm:text-sm mb-1 block">Category</label>
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
@@ -250,17 +246,17 @@ export default function Home() {
                     </select>
                   </div>
 
-                  <div className="form-group">
-                    <label className="font-mono font-bold uppercase text-sm">Mode</label>
+                  <div>
+                    <label className="font-mono font-bold uppercase text-xs sm:text-sm mb-1 block">Mode</label>
                     <div className="flex gap-2">
                       {MATCH_TYPES.map((type) => (
                         <button
                           key={type.id}
                           onClick={() => setMatchType(type.id)}
-                          className={`flex-1 py-2 border-3 border-neo-black font-bold text-sm uppercase transition-all ${
+                          className={`flex-1 py-2 border-2 border-neo-black font-bold text-xs sm:text-sm uppercase transition-all ${
                             matchType === type.id
                               ? "bg-neo-black text-neo-white"
-                              : "bg-neo-white text-neo-black hover:bg-gray-100"
+                              : "bg-neo-white text-neo-black hover:bg-neo-accent"
                           }`}
                         >
                           {type.label}
@@ -272,11 +268,13 @@ export default function Home() {
 
                 <div className="flex flex-col justify-end space-y-3">
                   {matchmaking ? (
-                    <div className="text-center p-4 bg-neo-bg border-3 border-neo-black animate-pulse">
-                      <p className="font-pixel text-sm mb-2">SEARCHING...</p>
+                    <div className="text-center p-4 bg-neo-bg border-2 border-neo-black animate-pulse">
+                      <p className="font-pixel text-xs sm:text-sm mb-2 flex items-center justify-center gap-2">
+                        <BiLoaderAlt className="animate-spin" /> SEARCHING...
+                      </p>
                       <button 
                         onClick={handleCancelMatchmaking}
-                        className="text-red-500 font-bold hover:underline text-sm"
+                        className="text-neo-primary font-bold hover:underline text-xs"
                       >
                         CANCEL
                       </button>
@@ -286,16 +284,16 @@ export default function Home() {
                       <button
                         onClick={handleFindMatch}
                         disabled={loading}
-                        className="btn btn-primary w-full py-4 text-lg shadow-neo hover:shadow-neo-lg hover:-translate-y-1"
+                        className="btn btn-primary w-full py-3 text-base sm:text-lg"
                       >
                         FIND MATCH
                       </button>
                       <button
                         onClick={handleCreateRoom}
                         disabled={loading}
-                        className="btn btn-secondary w-full"
+                        className="btn btn-secondary w-full text-xs"
                       >
-                        CREATE ROOM
+                        CREATE PRIVATE ROOM
                       </button>
                     </>
                   )}
@@ -304,18 +302,18 @@ export default function Home() {
             </motion.section>
 
             {/* Join Room Section */}
-            <motion.section variants={itemVariants} className="bg-neo-white border-3 border-neo-black shadow-neo p-6">
-              <h2 className="text-xl font-pixel text-neo-black mb-4 flex items-center gap-3">
-                <HiKey className="text-neo-secondary" />
-                JOIN ROOM
+            <motion.section variants={itemVariants} className="neo-card p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-pixel text-neo-black mb-3 flex items-center gap-3">
+                <HiKey className="text-neo-secondary text-2xl" />
+                JOIN PRIVATE ROOM
               </h2>
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <input
                   type="text"
-                  placeholder="ENTER CODE"
+                  placeholder="ROOM CODE"
                   value={roomCode}
                   onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                  className="neo-input flex-1 uppercase tracking-widest"
+                  className="neo-input flex-1 uppercase tracking-widest text-center sm:text-left"
                   maxLength={6}
                 />
                 <button
@@ -326,50 +324,50 @@ export default function Home() {
                   JOIN
                 </button>
               </div>
-              {error && <p className="mt-2 text-red-500 font-bold text-sm">{error}</p>}
+              {error && <p className="mt-2 text-neo-primary font-bold text-xs text-center sm:text-left">{error}</p>}
             </motion.section>
           </div>
 
           {/* Right Column: Stats & Events */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {/* Daily Quests */}
-            <motion.section variants={itemVariants} className="bg-neo-white border-3 border-neo-black shadow-neo p-6">
-              <h3 className="font-pixel text-lg mb-4 flex items-center gap-2">
-                <BiTargetLock className="text-neo-accent" />
+            <motion.section variants={itemVariants} className="neo-card p-4 sm:p-6">
+              <h3 className="font-pixel text-base sm:text-lg mb-3 flex items-center gap-2">
+                <BiTargetLock className="text-neo-accent text-2xl" />
                 DAILY QUESTS
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {quests.length > 0 ? (
                   quests.map((quest, i) => (
-                    <div key={i} className="border-2 border-neo-black p-3 bg-neo-bg">
-                      <div className="flex justify-between mb-1">
-                        <span className="font-bold text-sm">{quest.description}</span>
+                    <div key={i} className="border-2 border-neo-black p-2 bg-neo-bg">
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="font-bold text-xs sm:text-sm">{quest.description}</span>
                         <span className="text-xs font-mono">{quest.progress}/{quest.target}</span>
                       </div>
-                      <div className="w-full bg-white border border-neo-black h-2">
+                      <div className="w-full bg-neo-white border border-neo-black h-3">
                         <div 
-                          className="bg-neo-green h-full" 
+                          className="bg-neo-green h-full transition-all duration-500"
                           style={{ width: `${(quest.progress / quest.target) * 100}%` }}
                         />
                       </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-sm text-gray-500 font-mono">No active quests.</p>
+                  <p className="text-xs sm:text-sm text-gray-500 font-mono">No active quests today.</p>
                 )}
               </div>
             </motion.section>
 
             {/* Trending */}
-            <motion.section variants={itemVariants} className="bg-neo-white border-3 border-neo-black shadow-neo p-6">
-              <h3 className="font-pixel text-lg mb-4 flex items-center gap-2">
-                <HiFire className="text-orange-500" />
+            <motion.section variants={itemVariants} className="neo-card p-4 sm:p-6">
+              <h3 className="font-pixel text-base sm:text-lg mb-3 flex items-center gap-2">
+                <HiFire className="text-orange-500 text-2xl" />
                 TRENDING
               </h3>
               <div className="flex flex-wrap gap-2">
                 {trendingCategories.map((cat, i) => (
-                  <span key={i} className="px-3 py-1 bg-neo-bg border-2 border-neo-black text-xs font-bold uppercase hover:bg-neo-accent cursor-pointer transition-colors">
-                    #{cat}
+                  <span key={i} className="px-2 py-1 bg-neo-bg border-2 border-neo-black text-xs font-bold uppercase hover:bg-neo-accent cursor-pointer transition-colors">
+                    {cat}
                   </span>
                 ))}
               </div>
